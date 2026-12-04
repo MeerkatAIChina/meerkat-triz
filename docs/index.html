@@ -185,20 +185,20 @@ footer .motto { font-style: italic; color: var(--ink-soft); max-width: 46ch; mar
       <div class="d" lang-en>Dual gold sets, 100 + 300 items, six TRIZ task types</div>
       <div class="d" lang-zh>双金标集 100 + 300 题，覆盖六类 TRIZ 任务</div>
     </a>
-    <a class="acard" href="https://github.com/coidea-sys/meerkat-triz">
+    <a class="acard" href="https://github.com/MeerkatAIChina/meerkat-triz">
       <div class="k" lang-en>Code</div><div class="k" lang-zh>代码</div>
       <div class="t">meerkat-triz</div>
       <div class="d" lang-en>Evaluation harness, CI-tested; inference scripts & LoRA merge</div>
       <div class="d" lang-zh>评测 harness（CI 保障）+ 推理脚本与 LoRA 合并工具</div>
     </a>
-    <a class="acard" href="https://coidea-sys.github.io/meerkat-triz/paper.pdf">
+    <a class="acard" href="https://meerkataichina.github.io/meerkat-triz/paper.pdf">
       <div class="k" lang-en>Paper (中文)</div>
       <div class="k" lang-zh>论文（中文版）</div>
       <div class="t">Meerkat-TRIZ-v1</div>
       <div class="d" lang-en>Chinese paper on method, data, evaluation &amp; results</div>
       <div class="d" lang-zh>方法、数据、评测与结果</div>
     </a>
-    <a class="acard" href="https://coidea-sys.github.io/meerkat-triz/paper_en.pdf">
+    <a class="acard" href="https://meerkataichina.github.io/meerkat-triz/paper_en.pdf">
       <div class="k" lang-en>Paper (EN)</div>
       <div class="k" lang-zh>论文（英文版）</div>
       <div class="t">Meerkat-TRIZ-v1</div>
@@ -267,8 +267,8 @@ footer .motto { font-style: italic; color: var(--ink-soft); max-width: 46ch; mar
       <tr><td>gemini-3.5-flash (Google)</td><td class="num ns">−0.048 [−0.144, +0.045]</td><td class="num ns">✗</td></tr>
     </tbody>
   </table>
-  <p lang-en class="soft">Direction confirmed under two of three external judges — at roughly <strong>one quarter</strong> of the same-family magnitude. The defensible headline is <strong>+0.09 ~ +0.10</strong>; the +0.39 must not be extrapolated across judge families. The external judges agree with each other (Spearman 0.63–0.75) far more than with the same-family judge (0.27–0.31) — a scoring-system difference, not noise. The strongest consensus: the targeted <strong>concept_explanation</strong> repair is significant under all three external judges (+0.24 / +0.31 / +0.29). Watch item: gemini scores principle_recommendation significantly lower (−0.31) — single-judge support, logged as an open signal. <a href="https://github.com/coidea-sys/meerkat-triz/blob/main/docs/EXTERNAL_JUDGE_REVIEW.md">Full report →</a></p>
-  <p lang-zh class="soft">三个外部评委中两个确认正方向——但量级仅为同族读数的约 <strong>1/4</strong>。可辩护的头条结论是 <strong>+0.09 ~ +0.10</strong>；+0.39 不得跨评委家族外推。外部评委互相一致性（Spearman 0.63–0.75）远高于与同族评委的一致性（0.27–0.31）——这是评分体系差异，不是噪声。最强共识：定向修复的<strong>概念讲解子集</strong>在三个外部评委下全部显著（+0.24 / +0.31 / +0.29）。观察项：gemini 对原理推荐子集给出显著负差（−0.31）——单一评委支持，记为开放信号。<a href="https://github.com/coidea-sys/meerkat-triz/blob/main/docs/EXTERNAL_JUDGE_REVIEW.zh-CN.md">完整报告 →</a></p>
+  <p lang-en class="soft">Direction confirmed under two of three external judges — at roughly <strong>one quarter</strong> of the same-family magnitude. The defensible headline is <strong>+0.09 ~ +0.10</strong>; the +0.39 must not be extrapolated across judge families. The external judges agree with each other (Spearman 0.63–0.75) far more than with the same-family judge (0.27–0.31) — a scoring-system difference, not noise. The strongest consensus: the targeted <strong>concept_explanation</strong> repair is significant under all three external judges (+0.24 / +0.31 / +0.29). Watch item: gemini scores principle_recommendation significantly lower (−0.31) — single-judge support, logged as an open signal. <a href="https://github.com/MeerkatAIChina/meerkat-triz/blob/main/docs/EXTERNAL_JUDGE_REVIEW.md">Full report →</a></p>
+  <p lang-zh class="soft">三个外部评委中两个确认正方向——但量级仅为同族读数的约 <strong>1/4</strong>。可辩护的头条结论是 <strong>+0.09 ~ +0.10</strong>；+0.39 不得跨评委家族外推。外部评委互相一致性（Spearman 0.63–0.75）远高于与同族评委的一致性（0.27–0.31）——这是评分体系差异，不是噪声。最强共识：定向修复的<strong>概念讲解子集</strong>在三个外部评委下全部显著（+0.24 / +0.31 / +0.29）。观察项：gemini 对原理推荐子集给出显著负差（−0.31）——单一评委支持，记为开放信号。<a href="https://github.com/MeerkatAIChina/meerkat-triz/blob/main/docs/EXTERNAL_JUDGE_REVIEW.zh-CN.md">完整报告 →</a></p>
 </section>
 
 <!-- ================= failures ================= -->
@@ -342,9 +342,9 @@ model = PeftModel.from_pretrained(base, "Meerkat-AI/Meerkat-TRIZ-v1")
   <div class="links">
     <a href="https://huggingface.co/Meerkat-AI/Meerkat-TRIZ-v1">Model</a>
     <a href="https://huggingface.co/datasets/Meerkat-AI/triz-gold-benchmark">Benchmark</a>
-    <a href="https://github.com/coidea-sys/meerkat-triz">Code</a>
-    <a href="https://coidea-sys.github.io/meerkat-triz/paper.pdf">Paper (中文)</a>
-    <a href="https://coidea-sys.github.io/meerkat-triz/paper_en.pdf">Paper (EN)</a>
+    <a href="https://github.com/MeerkatAIChina/meerkat-triz">Code</a>
+    <a href="https://meerkataichina.github.io/meerkat-triz/paper.pdf">Paper (中文)</a>
+    <a href="https://meerkataichina.github.io/meerkat-triz/paper_en.pdf">Paper (EN)</a>
   </div>
   <p>Meerkat AI · July 2026 · Apache-2.0</p>
 </footer>

@@ -6,7 +6,7 @@
 arthur.lok@innoenterprise.com · siyuan.huang@insentek.com · christina.yang@cbctech.com
 
 模型：https://huggingface.co/Meerkat-AI/Meerkat-TRIZ-v1  
-代码与基准：https://github.com/coidea-sys/meerkat-triz
+代码与基准：https://github.com/MeerkatAIChina/meerkat-triz
 
 2026 年 7 月
 
