@@ -128,3 +128,27 @@ docker restart meerkat-webui      # 已配置 --restart unless-stopped
   供普通用户 A/B 对比。
 - 验证：临时 user 注册→提权→/api/models 见双模型→对话实测通过→清理。
 - 注意：今后新增工作区模型默认私有，需在 UI 设置可见性或插入 access_grant。
+
+## 2026-09-12 引擎死锁（假死）攻防配置
+
+现象：长 prompt 批处理（专利标注 64 并发 × 2-4K tokens）把 vLLM 压成假死——
+metrics/health 端口正常返回，但 chat 推理 0 tokens/s（调度器被 44 个 running
+请求 + 孤儿请求卡死），所有调用 120s 超时。
+
+机理链：客户端超时断开 ≠ 引擎内请求中止 → 孤儿请求积累 → 调度停滞。
+
+### 四条配置修正（按优先级）
+
+1. **健康探针必须带真实推理**（检测层，最重要）
+   端口/metrics 探测无法发现假死。探针改为：
+   `curl --max-time 30 .../chat/completions -d '{"max_tokens":8,"chat_template_kwargs":{"enable_thinking":false}}'`
+   30s 无响应即判假死 → 触发 restart_vllm_tools.sh 自愈。
+2. **请求绝对超时**：网关/bridge 层加 absolute timeout（如 180s），
+   客户端超时必须 < 引擎可能完成时间，否则孤儿请求积累。
+3. **批处理并发上限 24**（长 prompt 场景）：48/64 是短上下文对话的设计值，
+   长 prompt 批处理 64 并发会触发调度器停滞。生产对话维持 48-64，
+   离线批处理（标注/RLVR 采样）一律 ≤24。
+4. **离线批处理与生产隔离**（终态）：标注/评测/采样走独立容器+独立端口+
+   更低 gpu-memory-utilization（0.5），或走夜间维护窗口，不与生产 SLA 抢引擎。
+
+关联：本条与 EVO 项目 06-现有系统接入.md 风险表、09 文档归因先行纪律同源。
